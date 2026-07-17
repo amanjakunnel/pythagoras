@@ -1,16 +1,16 @@
-# NLP Alignment Assignment
+# Pythagoras
 
-A comprehensive implementation of sequence alignment techniques for natural language processing, covering SFT (Supervised Fine-Tuning), DPO (Direct Preference Optimization), and GRPO (Group Relative Policy Optimization).
+A sophisticated training system for teaching language models to solve mathematical problems. Using advanced optimization techniques (SFT, GRPO) with automatic mathematical verification, Pythagoras trains models like Qwen2.5-Math to solve complex math problems with high accuracy.
 
 ## Overview
 
-This project implements state-of-the-art alignment techniques used to train language models to follow instructions and generate high-quality responses. It includes:
+Pythagoras implements state-of-the-art training techniques to improve mathematical reasoning in language models. It includes:
 
-- **SFT (Supervised Fine-Tuning)**: Direct supervised learning from expert demonstrations
-- **DPO (Direct Preference Optimization)**: Learning from preference pairs without reinforcement learning
-- **GRPO (Group Relative Policy Optimization)**: Advanced group-based policy optimization
-- **Evaluation Framework**: Comprehensive metrics and grading system
-- **Training Infrastructure**: Full training pipelines with logging and checkpointing
+- **SFT (Supervised Fine-Tuning)**: Initial training on expert math solutions from MATH and GSM8K datasets
+- **GRPO (Group Relative Policy Optimization)**: Advanced reward-based optimization using correct/incorrect verification
+- **Automatic Math Grading**: Symbolic verification using sympy and latex2sympy for precise answer checking
+- **Evaluation Framework**: Comprehensive metrics for mathematical correctness
+- **Training Infrastructure**: Full training pipelines with logging, checkpointing, and Weights & Biases integration
 
 ## Project Structure
 
@@ -82,26 +82,26 @@ pytest -v
 
 ### SFT Training
 
-```bash
-python alignment/train_sft.py --help
-```
-
-### DPO Training
+Train on MATH dataset (grade school to graduate-level math problems):
 
 ```bash
-python alignment/train_dpo.py --help
+python alignment/train_sft.py \
+    --model-path /path/to/Qwen2.5-Math-1.5B \
+    --sft-data-path data/MATH/train.jsonl \
+    --val-data-path data/MATH/validation.jsonl \
+    --output-dir outputs/sft_model
 ```
 
 ### GRPO Training
 
-```bash
-python alignment/train_grpo.py --help
-```
-
-### Evaluation
+Optimize with automatic math grading and verification:
 
 ```bash
-python alignment/evaluate_baseline.py --help
+python alignment/train_grpo.py \
+    --model-path /path/to/Qwen2.5-Math-1.5B \
+    --train-data-path data/MATH/train.jsonl \
+    --val-data-path data/MATH/validation.jsonl \
+    --output-dir outputs/grpo_model
 ```
 
 ## Key Features
